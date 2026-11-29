@@ -32,7 +32,7 @@ jobs:
         run: |
           Compress-Archive -Path dist/StarfieldPapyrusTool/* -DestinationPath StarfieldPapyrusTool-Windows-x64.zip -Force
       - name: Upload Windows Release Asset
-        if: startsWith(github.ref, "refs/tags/v")
+        if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           files: StarfieldPapyrusTool-Windows-x64.zip
@@ -55,7 +55,7 @@ jobs:
         run: |
           tar -czf StarfieldPapyrusTool-Linux-x64.tar.gz -C dist/StarfieldPapyrusTool .
       - name: Upload Linux Release Asset
-        if: startsWith(github.ref, "refs/tags/v")
+        if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           files: StarfieldPapyrusTool-Linux-x64.tar.gz
