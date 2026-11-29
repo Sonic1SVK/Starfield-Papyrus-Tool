@@ -1,0 +1,61 @@
+name: Build & Release Standalone Binaries
+
+on:
+  push:
+    tags:
+      - "v*"
+    paths-ignore:
+      - "README.md"
+      - "LICENSE"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e . pyinstaller
+      - name: Build Windows executable
+        run: |
+          pyinstaller --noconfirm --clean --windowed --onedir --name StarfieldPapyrusTool --paths src --collect-all sf_papyrus_tool run.py
+      - name: Package Windows ZIP
+        shell: pwsh
+        run: |
+          Compress-Archive -Path dist/StarfieldPapyrusTool/* -DestinationPath StarfieldPapyrusTool-Windows-x64.zip -Force
+      - name: Upload Windows Release Asset
+        if: startsWith(github.ref, "refs/tags/v")
+        uses: softprops/action-gh-release@v2
+        with:
+          files: StarfieldPapyrusTool-Windows-x64.zip
+
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e . pyinstaller
+      - name: Build Linux executable
+        run: |
+          pyinstaller --noconfirm --clean --windowed --onedir --name StarfieldPapyrusTool --paths src --collect-all sf_papyrus_tool run.py
+      - name: Package Linux TAR.GZ
+        run: |
+          tar -czf StarfieldPapyrusTool-Linux-x64.tar.gz -C dist/StarfieldPapyrusTool .
+      - name: Upload Linux Release Asset
+        if: startsWith(github.ref, "refs/tags/v")
+        uses: softprops/action-gh-release@v2
+        with:
+          files: StarfieldPapyrusTool-Linux-x64.tar.gz

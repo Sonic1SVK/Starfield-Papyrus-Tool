@@ -20,10 +20,16 @@ This tool wraps proven CLI utilities (Champollion and PapyrusCompiler) in a clea
 - **PapyrusCompiler** (from official Starfield Creation Kit) *or* **Caprica** – [GitHub Orvid/Caprica](https://github.com/Orvid/Caprica)
 - **Extracted vanilla scripts** (Import directory) – copy from `Starfield\Tools\ContentResources.zip` to `Starfield\Data\Scripts\Source`.
 
+## Standalone Binaries (No Python Required)
+
+Pre-built standalone packages for **Windows (x64)** and **Linux (x64)** are available on the **[Releases page](https://github.com/Sonic1SVK/Starfield-Papyrus-Tool/releases/latest)**:
+- **Windows:** Download `StarfieldPapyrusTool-Windows-x64.zip`, extract anywhere, and run `StarfieldPapyrusTool.exe`.
+- **Linux:** Download `StarfieldPapyrusTool-Linux-x64.tar.gz`, extract, and run `./StarfieldPapyrusTool`.
+
 ## Installation from Source
 
 ```bash
-git clone https://github.com/your-username/starfield-papyrus-tool.git
+git clone https://github.com/Sonic1SVK/Starfield-Papyrus-Tool.git
 cd starfield-papyrus-tool
 
 # Create a virtual environment (recommended)
